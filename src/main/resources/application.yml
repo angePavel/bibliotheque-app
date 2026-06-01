@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: bibliotheque-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/bibliotheque}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:admin}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+logging:
+  level:
+    com.eksae.bibliotheque: DEBUG
+server:
+  port: 8080

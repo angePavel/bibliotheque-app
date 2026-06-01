@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    # Ces valeurs spéciales disent à Spring Boot
+    # "laisse Testcontainers gérer la connexion"
+    url: jdbc:tc:postgresql:16-alpine:///bibliotheque
+    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
