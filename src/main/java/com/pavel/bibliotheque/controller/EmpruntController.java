@@ -1,8 +1,8 @@
-package com.pavel.bibliotheque.web;
+package com.pavel.bibliotheque.controller;
 
 import com.pavel.bibliotheque.service.EmpruntService;
-import com.pavel.bibliotheque.web.dto.EmpruntRequest;
-import com.pavel.bibliotheque.web.dto.EmpruntResponse;
+import com.pavel.bibliotheque.controller.dto.EmpruntRequest;
+import com.pavel.bibliotheque.controller.dto.EmpruntResponse;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;

@@ -1,8 +1,8 @@
-package com.pavel.bibliotheque.web;
+package com.pavel.bibliotheque.controller;
 
 import com.pavel.bibliotheque.service.LivreService;
-import com.pavel.bibliotheque.web.dto.LivreRequest;
-import com.pavel.bibliotheque.web.dto.LivreResponse;
+import com.pavel.bibliotheque.controller.dto.LivreRequest;
+import com.pavel.bibliotheque.controller.dto.LivreResponse;
 import jakarta.validation.Valid;
 import java.net.URI;
 import java.util.List;
@@ -31,9 +31,11 @@ public class LivreController {
     public List<LivreResponse> rechercher(
             @RequestParam(required = false) String titre,
             @RequestParam(required = false) String auteur,
-            @RequestParam(required = false) Boolean disponible
-    ) {
-        return livreService.rechercher(titre, auteur, disponible)
+            @RequestParam(required = false) Boolean disponible,
+            @RequestParam(required = false) String genre
+
+            ) {
+        return livreService.rechercher(titre, auteur, disponible, genre)
                 .stream()
                 .map(LivreResponse::from)
                 .toList();

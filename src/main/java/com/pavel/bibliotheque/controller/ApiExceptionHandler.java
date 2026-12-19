@@ -1,4 +1,4 @@
-package com.pavel.bibliotheque.web;
+package com.pavel.bibliotheque.controller;
 
 import com.pavel.bibliotheque.service.RegleMetierException;
 import com.pavel.bibliotheque.service.RessourceIntrouvableException;

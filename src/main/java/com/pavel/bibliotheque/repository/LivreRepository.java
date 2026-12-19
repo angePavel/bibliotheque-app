@@ -24,4 +24,10 @@ public interface LivreRepository extends JpaRepository<Livre, Long>, JpaSpecific
                 ? criteriaBuilder.conjunction()
                 : criteriaBuilder.equal(root.get("disponible"), disponible);
     }
+
+    static Specification<Livre> genreContient(String genre) {
+        return (root, query, criteriaBuilder) -> genre == null || genre.isBlank()
+                ? criteriaBuilder.conjunction()
+                : criteriaBuilder.like(criteriaBuilder.lower(root.get("genre")), "%" + genre.toLowerCase() + "%");
+    }
 }

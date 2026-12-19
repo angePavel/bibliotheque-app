@@ -3,7 +3,7 @@ package com.pavel.bibliotheque.service;
 import com.pavel.bibliotheque.domain.Emprunt;
 import com.pavel.bibliotheque.domain.Livre;
 import com.pavel.bibliotheque.repository.EmpruntRepository;
-import com.pavel.bibliotheque.web.dto.EmpruntRequest;
+import com.pavel.bibliotheque.controller.dto.EmpruntRequest;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

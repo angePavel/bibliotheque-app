@@ -1,4 +1,4 @@
-package com.pavel.bibliotheque.web.dto;
+package com.pavel.bibliotheque.controller.dto;
 
 import com.pavel.bibliotheque.domain.Emprunt;
 import java.time.OffsetDateTime;

@@ -4,7 +4,7 @@ import com.pavel.bibliotheque.domain.Emprunt;
 import com.pavel.bibliotheque.domain.Livre;
 import com.pavel.bibliotheque.repository.EmpruntRepository;
 import com.pavel.bibliotheque.repository.LivreRepository;
-import com.pavel.bibliotheque.web.dto.LivreRequest;
+import com.pavel.bibliotheque.controller.dto.LivreRequest;
 import org.assertj.core.api.ThrowableAssert;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
@@ -19,6 +20,7 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.*;
 
 @SpringBootTest
+@ActiveProfiles("test")
 @Transactional  // chaque test s'exécute dans une transaction rollbackée → base propre après chaque test
 class LivreServiceTest {
 
@@ -38,7 +40,7 @@ class LivreServiceTest {
     void setUp() {
         // On insère un livre de base avant chaque test
         // @Transactional garantit que c'est rollbacké après — pas besoin de nettoyer manuellement
-        livreExistant = livreRepository.save(new Livre("Clean Code", "Robert Martin", "978-0132350884"));
+        livreExistant = livreRepository.save(new Livre("Clean Code", "Robert Martin", "978-0132350884","science"));
     }
 
     // ─────────────────────────────────────────────────────────────────
@@ -51,7 +53,7 @@ class LivreServiceTest {
         @Test
         @DisplayName("devrait persister le livre et retourner un id")
         void devrait_persister_et_retourner_id() {
-            LivreRequest request = new LivreRequest("The Pragmatic Programmer", "David Thomas", "978-0135957059");
+            LivreRequest request = new LivreRequest("The Pragmatic Programmer", "David Thomas", "978-0135957059", "science");
 
             Livre cree = livreService.creer(request);
 
@@ -64,7 +66,7 @@ class LivreServiceTest {
         @Test
         @DisplayName("devrait créer le livre comme disponible par défaut")
         void devrait_etre_disponible_par_defaut() {
-            LivreRequest request = new LivreRequest("Refactoring", "Martin Fowler", null);
+            LivreRequest request = new LivreRequest("Refactoring", "Martin Fowler", null, null);
 
             Livre cree = livreService.creer(request);
 
@@ -74,7 +76,7 @@ class LivreServiceTest {
         @Test
         @DisplayName("devrait persister sans ISBN si null")
         void devrait_accepter_isbn_null() {
-            LivreRequest request = new LivreRequest("Domain-Driven Design", "Eric Evans", null);
+            LivreRequest request = new LivreRequest("Domain-Driven Design", "Eric Evans", null, null);
 
             Livre cree = livreService.creer(request);
 
@@ -117,14 +119,14 @@ class LivreServiceTest {
 
         @BeforeEach
         void ajouterLivresSupplementaires() {
-            livreRepository.save(new Livre("Clean Architecture", "Robert Martin", "978-0134494166"));
-            livreRepository.save(new Livre("Design Patterns", "Gang of Four", "978-0201633610"));
+            livreRepository.save(new Livre("Clean Architecture", "Robert Martin", "978-0134494166","science"));
+            livreRepository.save(new Livre("Design Patterns", "Gang of Four", "978-0201633610", "science"));
         }
 
         @Test
         @DisplayName("devrait retourner tous les livres si aucun filtre")
         void devrait_retourner_tous_les_livres_sans_filtre() {
-            List<Livre> resultats = livreService.rechercher(null, null, null);
+            List<Livre> resultats = livreService.rechercher(null, null, null, null);
 
             // 1 du setUp global + 2 ajoutés ici, mais on vérifie >= 3 pour être robuste
             assertThat(resultats).hasSizeGreaterThanOrEqualTo(3);
@@ -133,7 +135,7 @@ class LivreServiceTest {
         @Test
         @DisplayName("devrait filtrer par titre (insensible à la casse)")
         void devrait_filtrer_par_titre() {
-            List<Livre> resultats = livreService.rechercher("clean", null, null);
+            List<Livre> resultats = livreService.rechercher("clean", null, null, null);
 
             // On vérifie le contenu, pas le nombre exact
             assertThat(resultats)
@@ -145,7 +147,7 @@ class LivreServiceTest {
         @Test
         @DisplayName("devrait filtrer par auteur")
         void devrait_filtrer_par_auteur() {
-            List<Livre> resultats = livreService.rechercher(null, "Robert Martin", null);
+            List<Livre> resultats = livreService.rechercher(null, "Robert Martin", null, null);
 
             assertThat(resultats)
                     .extracting(Livre::getAuteur)
@@ -158,7 +160,7 @@ class LivreServiceTest {
             livreExistant.setDisponible(false);
             livreRepository.save(livreExistant);
 
-            List<Livre> indisponibles = livreService.rechercher(null, null, false);
+            List<Livre> indisponibles = livreService.rechercher(null, null, false, null);
 
             // On vérifie que le livre indisponible est bien dans les résultats
             assertThat(indisponibles)
@@ -181,7 +183,7 @@ class LivreServiceTest {
         @Test
         @DisplayName("devrait mettre à jour les champs du livre")
         void devrait_mettre_a_jour_les_champs() {
-            LivreRequest request = new LivreRequest("Clean Code 2nd Edition", "Robert C. Martin", "nouveau-isbn");
+            LivreRequest request = new LivreRequest("Clean Code 2nd Edition", "Robert C. Martin", "nouveau-isbn", null);
 
             Livre misAJour = livreService.mettreAJour(livreExistant.getId(), request);
 
@@ -193,7 +195,7 @@ class LivreServiceTest {
         @Test
         @DisplayName("devrait lever RessourceIntrouvableException si l'id est inconnu")
         void devrait_lever_exception_si_introuvable() {
-            LivreRequest request = new LivreRequest("Titre", "Auteur", null);
+            LivreRequest request = new LivreRequest("Titre", "Auteur", null, null);
 
             assertThatThrownBy(() -> livreService.mettreAJour(999L, request))
                     .isInstanceOf(RessourceIntrouvableException.class)

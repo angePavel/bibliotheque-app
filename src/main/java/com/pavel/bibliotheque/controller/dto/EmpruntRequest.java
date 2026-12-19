@@ -1,4 +1,4 @@
-package com.pavel.bibliotheque.web.dto;
+package com.pavel.bibliotheque.controller.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

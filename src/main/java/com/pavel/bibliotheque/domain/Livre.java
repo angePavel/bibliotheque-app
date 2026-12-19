@@ -27,13 +27,17 @@ public class Livre {
     @Column(nullable = false)
     private boolean disponible = true;
 
+    @Column(nullable = true)
+    private String genre;
+
     protected Livre() {
     }
 
-    public Livre(String titre, String auteur, String isbn) {
+    public Livre(String titre, String auteur, String isbn, String genre) {
         this.titre = titre;
         this.auteur = auteur;
         this.isbn = isbn;
+        this.genre = genre;
     }
 
     public Long getId() {
@@ -70,5 +74,13 @@ public class Livre {
 
     public void setDisponible(boolean disponible) {
         this.disponible = disponible;
+    }
+
+    public String getGenre() {
+        return genre;
+    }
+
+    public void setGenre(String genre) {
+        this.genre = genre;
     }
 }

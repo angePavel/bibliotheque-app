@@ -3,7 +3,7 @@ package com.pavel.bibliotheque.service;
 import com.pavel.bibliotheque.domain.Livre;
 import com.pavel.bibliotheque.repository.EmpruntRepository;
 import com.pavel.bibliotheque.repository.LivreRepository;
-import com.pavel.bibliotheque.web.dto.LivreRequest;
+import com.pavel.bibliotheque.controller.dto.LivreRequest;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,11 +26,12 @@ public class LivreService {
     }
 
     @Transactional(readOnly = true)
-    public List<Livre> rechercher(String titre, String auteur, Boolean disponible) {
-        log.debug("Recherche de livres - titre: {}, auteur: {}, disponible: {}", titre, auteur, disponible);
-        Specification<Livre> specification = LivreRepository.titreContient(titre)
+    public List<Livre> rechercher(String titre, String auteur, Boolean disponible, String genre) {
+        log.debug("Recherche de livres - titre: {}, auteur: {}, disponible: {}, genre: {}", titre, auteur, disponible, genre);
+        Specification<Livre> specification = Specification.allOf(LivreRepository.titreContient(titre)
                 .and(LivreRepository.auteurContient(auteur))
-                .and(LivreRepository.disponibilite(disponible));
+                .and(LivreRepository.disponibilite(disponible))
+                .and(LivreRepository.genreContient(genre)));
 
         List<Livre> resultats = livreRepository.findAll(specification);
         log.info("Recherche terminée : {} livre(s) trouvé(s)", resultats.size());
@@ -46,7 +47,7 @@ public class LivreService {
     public Livre creer(LivreRequest request) {
         log.info("Création d'un livre - titre: {}, auteur: {}, isbn: {}",
                 request.titre(), request.auteur(), request.isbn());
-        Livre livre = new Livre(request.titre(), request.auteur(), request.isbn());
+        Livre livre = new Livre(request.titre(), request.auteur(), request.isbn(), request.genre());
         Livre sauvegarde = livreRepository.save(livre);
         log.info("Livre créé avec succès - id={}", sauvegarde.getId());
         return sauvegarde;
@@ -58,6 +59,8 @@ public class LivreService {
         livre.setTitre(request.titre());
         livre.setAuteur(request.auteur());
         livre.setIsbn(request.isbn());
+        livre.setGenre(request.genre());
+        livreRepository.save(livre);
         log.info("Livre id={} mis à jour avec succès", id);
         return livre;
     }

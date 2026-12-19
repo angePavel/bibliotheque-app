@@ -1,0 +1,1 @@
+ALTER TABLE livres ADD COLUMN genre VARCHAR(100);

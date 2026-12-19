@@ -1,4 +1,4 @@
-package com.pavel.bibliotheque.web.dto;
+package com.pavel.bibliotheque.controller.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -13,6 +13,9 @@ public record LivreRequest(
         String auteur,
 
         @Size(max = 20, message = "L'ISBN ne doit pas depasser 20 caracteres")
-        String isbn
+        String isbn,
+
+        @Size(max = 20, message = "Le genre ne doit pas depasser 255 caracteres")
+        String genre
 ) {
 }

@@ -1,4 +1,4 @@
-package com.pavel.bibliotheque.web.dto;
+package com.pavel.bibliotheque.controller.dto;
 
 import com.pavel.bibliotheque.domain.Livre;
 
@@ -7,7 +7,8 @@ public record LivreResponse(
         String titre,
         String auteur,
         String isbn,
-        boolean disponible
+        boolean disponible,
+        String genre
 ) {
 
     public static LivreResponse from(Livre livre) {
@@ -16,7 +17,8 @@ public record LivreResponse(
                 livre.getTitre(),
                 livre.getAuteur(),
                 livre.getIsbn(),
-                livre.isDisponible()
+                livre.isDisponible(),
+                livre.getGenre()
         );
     }
 }
